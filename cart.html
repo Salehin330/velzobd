@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cart — Style Cover</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://www.velzobd.com/cart">
+  <meta name="description" content="Super-fast (0.5s) mobile-first commerce with COD.">
+</head>
+<body>
+<div class="topbar"><span>Style Cover</span><span>•</span><span>Phone: +8801919972661</span><span>•</span><span>Khoddor bazar shopping complex, Dhaka 1000</span></div>
+<header class="header">
+  <div class="row container">
+    <a class="brand" href="index.html"><span>🛒</span><span>Style Cover</span><span class="badge">0.5s • Mobile-First</span></a>
+    <div class="nav">
+      <a href="index.html#categories" class="icon-btn">Categories</a>
+      <a href="index.html#brands" class="icon-btn">Brands</a>
+      <a href="about.html" class="icon-btn">About</a>
+      <a href="contact.html" class="icon-btn">Contact</a>
+      <a href="cart.html" class="icon-btn">Cart (<span data-cart-count>0</span>)</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>আপনার কার্ট</h1>
+  </section>
+  <section class="section">
+    <table class="table">
+      <thead><tr><th>প্রোডাক্ট</th><th>দাম</th><th>পরিমাণ</th><th>সাবটোটাল</th></tr></thead>
+      <tbody id="cart-rows"></tbody>
+      <tfoot><tr><th colspan="3" style="text-align:right">মোট</th><th id="cart-total">৳0</th></tr></tfoot>
+    </table>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-ghost" href="index.html">শপিং চালিয়ে যান</a>
+      <a class="btn btn-primary" href="checkout.html">চেকআউট</a>
+    </div>
+  </section>
+
+  <script>document.addEventListener('DOMContentLoaded', renderCart);</script>
+
+</main>
+<footer>
+  © 2025 Style Cover — Super-fast, Secure, Scalable
+  <div class="footer-links">
+    <a href="about.html" class="small">About</a>
+    <a href="terms.html" class="small">Terms</a>
+    <a href="contact.html" class="small">Contact</a>
+    <a href="sitemap.xml" class="small">Sitemap</a>
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

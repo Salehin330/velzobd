@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout — Style Cover</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://www.velzobd.com/checkout">
+  <meta name="description" content="Super-fast (0.5s) mobile-first commerce with COD.">
+</head>
+<body>
+<div class="topbar"><span>Style Cover</span><span>•</span><span>Phone: +8801919972661</span><span>•</span><span>Khoddor bazar shopping complex, Dhaka 1000</span></div>
+<header class="header">
+  <div class="row container">
+    <a class="brand" href="index.html"><span>🛒</span><span>Style Cover</span><span class="badge">0.5s • Mobile-First</span></a>
+    <div class="nav">
+      <a href="index.html#categories" class="icon-btn">Categories</a>
+      <a href="index.html#brands" class="icon-btn">Brands</a>
+      <a href="about.html" class="icon-btn">About</a>
+      <a href="contact.html" class="icon-btn">Contact</a>
+      <a href="cart.html" class="icon-btn">Cart (<span data-cart-count>0</span>)</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>চেকআউট</h1>
+    <p class="notice">ডিফল্ট পেমেন্ট: Cash on Delivery ✅</p>
+  </section>
+  <section class="grid">
+    <article class="card" style="grid-column:span 12">
+      <h3>ডেলিভারি তথ্য</h3>
+      <div class="grid" style="grid-template-columns:repeat(12,1fr)">
+        <input class="card" style="grid-column:span 12" placeholder="পূর্ণ নাম" id="name">
+        <input class="card" style="grid-column:span 12" placeholder="মোবাইল নম্বর" id="phone">
+        <input class="card" style="grid-column:span 12" placeholder="ডেলিভারি ঠিকানা" id="addr">
+      </div>
+    </article>
+    <article class="card" style="grid-column:span 12">
+      <h3>ডেলিভারি এরিয়া</h3>
+      <label><input type="radio" name="zone" value="inside" checked> Inside Dhaka (৳70)</label><br>
+      <label><input type="radio" name="zone" value="outside"> Outside Dhaka (৳120)</label>
+    </article>
+    <article class="card" style="grid-column:span 12">
+      <h3>পেমেন্ট</h3>
+      <label style="display:block;margin:6px 0"><input type="radio" name="pay" value="cod" checked> Cash on Delivery (ডিফল্ট)</label>
+      <label style="display:block;margin:6px 0"><input type="radio" name="pay" value="online"> Online Payment (Coming soon)</label>
+    </article>
+    <article class="card" style="grid-column:span 12">
+      <h3>অর্ডার সামারি</h3>
+      <table class="table">
+        <tbody id="sum-rows"></tbody>
+        <tfoot>
+          <tr><th style="text-align:right" colspan="3">Subtotal</th><th id="sum-sub">৳0</th></tr>
+          <tr><th style="text-align:right" colspan="3">Delivery Fee</th><th id="sum-fee">৳0</th></tr>
+          <tr><th style="text-align:right" colspan="3">মোট</th><th id="sum-total">৳0</th></tr>
+        </tfoot>
+      </table>
+      <div style="margin-top:14px">
+        <button class="btn btn-primary" id="place">অর্ডার প্লেস করুন</button>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    const FEES = { inside: 70, outside: 120 };
+
+    function calcSummary(){
+      const rows = document.getElementById('sum-rows');
+      const subEl = document.getElementById('sum-sub');
+      const feeEl = document.getElementById('sum-fee');
+      const totEl = document.getElementById('sum-total');
+      const cart = getCart();
+      let subtotal = 0;
+      rows.innerHTML='';
+      for(const item of cart){
+        subtotal += item.price * item.qty;
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>'+item.title+'</td><td>'+fmtPrice(item.price)+'</td><td>'+item.qty+'</td><td>'+fmtPrice(item.price*item.qty)+'</td>';
+        rows.appendChild(tr);
+      }
+      const zone = document.querySelector('input[name="zone"]:checked')?.value || 'inside';
+      const fee = FEES[zone] || 0;
+      subEl.textContent = fmtPrice(subtotal);
+      feeEl.textContent = fmtPrice(fee);
+      totEl.textContent = fmtPrice(subtotal + fee);
+      return { subtotal, fee, total: subtotal+fee };
+    }
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      calcSummary();
+      document.querySelectorAll('input[name="zone"]').forEach(r=> r.addEventListener('change', calcSummary));
+      document.getElementById('place').addEventListener('click', ()=>{
+        const { total } = calcSummary();
+        const method = document.querySelector('input[name="pay"]:checked')?.value || 'cod';
+        alert('অর্ডার প্লেসড! মোট: ' + fmtPrice(total) + ' — পেমেন্ট: ' + (method==='cod' ? 'COD' : 'Online'));
+        localStorage.removeItem('cart_items_v1');
+        location.href = 'index.html';
+      });
+    });
+  </script>
+
+</main>
+<footer>
+  © 2025 Style Cover — Super-fast, Secure, Scalable
+  <div class="footer-links">
+    <a href="about.html" class="small">About</a>
+    <a href="terms.html" class="small">Terms</a>
+    <a href="contact.html" class="small">Contact</a>
+    <a href="sitemap.xml" class="small">Sitemap</a>
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Style Cover — Super-fast Mobile Store</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://www.velzobd.com/">
+  <meta name="description" content="Super-fast (0.5s) mobile-first commerce with COD.">
+</head>
+<body>
+<div class="topbar"><span>Style Cover</span><span>•</span><span>Phone: +8801919972661</span><span>•</span><span>Khoddor bazar shopping complex, Dhaka 1000</span></div>
+<header class="header">
+  <div class="row container">
+    <a class="brand" href="index.html"><span>🛒</span><span>Style Cover</span><span class="badge">0.5s • Mobile-First</span></a>
+    <div class="nav">
+      <a href="index.html#categories" class="icon-btn">Categories</a>
+      <a href="index.html#brands" class="icon-btn">Brands</a>
+      <a href="about.html" class="icon-btn">About</a>
+      <a href="contact.html" class="icon-btn">Contact</a>
+      <a href="cart.html" class="icon-btn">Cart (<span data-cart-count>0</span>)</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>Style Cover — Black-first, Mobile-first</h1>
+    <p>দ্রুত, স্মুথ ও কাস্টমাইজযোগ্য ডিজাইন—আনলিমিটেড ল্যান্ডিং পেজ, এবং ১-ক্লিক Easy Checkout।</p>
+    <div class="kv">
+      <span class="badge">0.5সেক লোড</span>
+      <span class="badge">COD Checkout</span>
+      <span class="badge">Advanced Delivery Fees</span>
+    </div>
+    <div style="margin-top:14px">
+      <a class="btn btn-primary" href="#featured">ফিচার্ড দেখুন</a>
+      <a class="btn btn-ghost" href="checkout.html">চেকআউট</a>
+    </div>
+  </section>
+
+  <section id="categories" class="section">
+    <h2>Shop by Categories</h2>
+    <div class="list" id="cat-list"></div>
+  </section>
+
+  <section id="brands" class="section">
+    <h2>Shop by Brands</h2>
+    <div class="brands">
+      <div class="brand-logo" style="border:2px solid #fff">Style Cover</div>
+      <div class="brand-logo">Sonic</div>
+      <div class="brand-logo">GearUp</div>
+      <div class="brand-logo">Volt</div>
+      <div class="brand-logo">Shield</div>
+    </div>
+  </section>
+
+  <section id="featured" class="section">
+    <h2>Featured Products</h2>
+    <div class="grid" id="featured-list"></div>
+  </section>
+
+  <section class="section">
+    <div class="notice">Demo ডাটা ব্যবহার হয়েছে। আসল ছবি/দাম/কপি সহজে বদলাতে পারবেন—<code>data/products.json</code> আপডেট করুন।</div>
+  </section>
+
+  <script>
+    async function bootstrap(){
+      const items = await loadProducts();
+      const ft = document.getElementById('featured-list');
+      items.forEach(p => {
+        const el = document.createElement('article');
+        el.className = 'card product';
+        el.innerHTML = `
+          <img src="${p.image}" alt="${p.title}">
+          <h3>${p.title}</h3>
+          <div class="price">${fmtPrice(p.price)}</div>
+          <div style="margin-top:auto;display:flex;gap:8px">
+            <a class="btn btn-ghost" href="product.html?id=${p.id}">Details</a>
+            <button class="btn btn-primary" data-add="${p.id}">Add to Cart</button>
+          </div>`;
+        ft.appendChild(el);
+      });
+      ft.addEventListener('click', e=>{
+        const id = e.target.getAttribute('data-add');
+        if(id){
+          const item = items.find(x=>x.id===id);
+          addToCart(item);
+        }
+      });
+
+      const cats = [...new Set(items.map(x=>x.category))];
+      const catList = document.getElementById('cat-list');
+      cats.forEach(c => {
+        const a = document.createElement('a');
+        a.href = 'category.html?name=' + encodeURIComponent(c);
+        a.className = 'card';
+        a.innerHTML = `<h3>${c}</h3><p>সব ${c} দেখুন →</p>`;
+        catList.appendChild(a);
+      });
+    }
+    bootstrap();
+  </script>
+
+</main>
+<footer>
+  © 2025 Style Cover — Super-fast, Secure, Scalable
+  <div class="footer-links">
+    <a href="about.html" class="small">About</a>
+    <a href="terms.html" class="small">Terms</a>
+    <a href="contact.html" class="small">Contact</a>
+    <a href="sitemap.xml" class="small">Sitemap</a>
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
